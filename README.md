@@ -17,6 +17,7 @@ The chain runs without a login:
 
 The build is checked first with the unauthenticated `GET /api/InstanceInfo?include_mobile_info=true` endpoint.
 
+
 ## FOFA dork
 
 FOFA query, replace your-domain.com with your organisation domain:
@@ -29,10 +30,10 @@ This is a FOFA dork. FOFA indexes the HaloPSA login page (title "Halo", portal `
 
 ## Nuclei template
 
-`halo2shell-halopsa-instanceinfo.yaml` requests `GET /api/InstanceInfo?include_mobile_info=true` and matches the validated build 2.250.112 / database 2250.
+`halo2shell.yaml` requests `GET /api/InstanceInfo?include_mobile_info=true` and matches the validated build 2.250.112 / database 2250.
 
 ```bash
-nuclei -t halo2shell-halopsa-instanceinfo.yaml -u https://halopsa.example.com
+nuclei -t halo2shell.yaml -u https://halopsa.example.com
 ```
 
 ## How to use the PoC
@@ -72,7 +73,7 @@ build_final_exploit.py         wkhtmltoimage payload builder
 build_command_exploit.py       Command-line payload wrapper
 exploit_final_template.js      WebKit 534 UAF/heap/ROP payload
 src/ObjrefSystemHelper.cs      COM SYSTEM-elevation helper source
-halo2shell-halopsa-instanceinfo.yaml  Nuclei detection template
+halo2shell.yaml                Nuclei detection template
 README.original.md             Original README from MSPNightmare/CVEs
 ```
 
