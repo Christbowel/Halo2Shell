@@ -1,0 +1,50 @@
+id: halo2shell-halopsa-instanceinfo
+
+info:
+  name: Halo2Shell - HaloPSA 2.250.112 Unauthenticated RCE (InstanceInfo Check)
+  author: christbowel
+  severity: critical
+  description: |
+    HaloPSA 2.250.112 (database 2250) answers /api/InstanceInfo without a login.
+    This build is the one validated for the Halo2Shell unauthenticated RCE chain:
+    anonymous Slack-import SQL sink, temporary admin API key, wkhtmltoimage code
+    execution and SeImpersonatePrivilege to NT AUTHORITY\SYSTEM.
+  reference:
+    - https://github.com/MSPNightmare/CVEs/tree/HEAD/0-Days/Halo/Halo2Shell
+    - https://www.huntress.com/blog/halo2shell-halopsa
+    - https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html
+  metadata:
+    max-request: 1
+    vendor: halo
+    product: halopsa
+  tags: halopsa,halo2shell,rce,unauth
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/api/InstanceInfo?include_mobile_info=true"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: regex
+        part: body
+        regex:
+          - '"app_version"\s*:\s*"?2\.250\.112"?'
+          - '"database_version"\s*:\s*"?2250"?'
+        condition: and
+
+    extractors:
+      - type: regex
+        name: app_version
+        part: body
+        regex:
+          - '"app_version"\s*:\s*"?([0-9.]+)"?'
+      - type: regex
+        name: database_version
+        part: body
+        regex:
+          - '"database_version"\s*:\s*"?([0-9]+)"?'
